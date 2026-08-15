@@ -104,12 +104,13 @@ def iv_smile(option_data, start_date = None, end_date = None):
             x=_data["moneyness"],
             y=_data["iv"],
             text = _data["instrument_name"],
-            customdata = _data["moneyness"],
+            customdata = [list(_data["time_to_maturity"]), list(_data["date_time"])],
             hovertemplate=
                 "<b>%{text}</b><br><br>" +
                 "Implied volatility: %{y:.3f}<br>" +
-                "Time to maturity: %{x:.0f} days <br>" +
-                "Moneyness: %{customdata:.3f}<br>" +
+                "Time to maturity: %{customdata[0]:.0f} days <br>" +
+                "Moneyness: %{x:.3f}<br>" +
+                "Date: %{customdata[1]}<br>"+
                 "<extra></extra>",
             mode='markers',
             marker=dict(
@@ -118,7 +119,7 @@ def iv_smile(option_data, start_date = None, end_date = None):
             ),
         name = f"{maturity_date.date()}"))
     fig.update_layout(
-        title = f"{option_data['kind'][0]} Volatility Smiles from {min(_data['date_time']).date()} to {max(_data['date_time']).date()}",
+        title = f"{option_data['kind'][0]} Volatility Smiles from {start_date} to {end_date}",
         title_x=0.5,
         legend_title_text='Maturity dates',
         xaxis_title = "Moneyness",
